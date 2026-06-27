@@ -32,3 +32,15 @@ mongoose.connect(process.env.MONGO_URI)
     );
   })
   .catch(err => console.error('❌ MongoDB Error:', err));
+
+
+  // ... all your routes and middleware above
+
+// Only listen if the app is run locally
+if (process.env.NODE_ENV !== 'production') {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+
+// EXPORT the app for Vercel's serverless environment
+module.exports = app;
